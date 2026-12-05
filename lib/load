@@ -19,7 +19,7 @@
 #   - Plugins must be readable (`-r`) to be loaded.
 #   - This script does not stop on plugin failure. It only reports the failure.
 #
-# Exit / Return codes convention:
+# Exit and return code conventions:
 #   0 - Success
 #   1 - Command failure or resource missing (remote, database, etc.)
 #   2 - Network unreachable

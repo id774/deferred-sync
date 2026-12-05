@@ -208,8 +208,9 @@ run.
 
 ### 3.1 Sourced, Not Executed
 
-A plugin is sourced into the shell that runs the whole job. It is not a child
-process, and it does not get its own anything. `lib/plugins/*` and `lib/*` are
+A plugin is sourced into the shell that runs the whole job. It shares the
+caller's shell environment instead of running as a separate process.
+`lib/plugins/*` and `lib/*` are
 therefore not executable, and carry `#!/bin/sh` to name the language they are
 written in rather than to be run.
 
