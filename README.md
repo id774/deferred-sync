@@ -32,8 +32,8 @@ upgrades and database dumps.
 ## Features
 
 - **Incremental backup with versioning**
-- **Remote synchronization via `rsync` and `ssh`**, without gating the transfer
-  on a separate connectivity probe
+- **Remote synchronization via `rsync` and `ssh`**, without requiring a separate
+  connectivity check before transferring files
 - **Highly extensible plugin system**
 - **Support for automatic execution via `cron`**
 - **Configurable exclusion of files and directories**
