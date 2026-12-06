@@ -60,10 +60,10 @@ update_redhat_or_centos() {
             echo "[INFO] Return code is $RC"
             [ "$RC" -ne 0 ] && [ "$YUM_FAILED" -eq 0 ] && YUM_FAILED=$RC
         else
-            echo "[WARN] OLDKERNELS_COUNT is not set skipping old kernel cleanup" >&2
+            echo "[WARN] OLDKERNELS_COUNT is not set. Skipping old kernel cleanup." >&2
         fi
     else
-        echo "[WARN] package-cleanup command not found skipping old kernel cleanup" >&2
+        echo "[WARN] The package-cleanup command was not found. Skipping old kernel cleanup." >&2
     fi
 
     return $YUM_FAILED
