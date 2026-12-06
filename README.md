@@ -83,11 +83,11 @@ path is rejected as an unknown option.
 ./install.sh /opt/deferred-sync   # deploys components only, no cron or logrotate setup
 ```
 
-A custom target is a deployable tree: reinstalling to the same target redeploys
-its `exec`, `config`, and `lib` directories, so an edited `config/` under a
-custom target can be replaced as well. Standard operation that needs persistent
-system configuration should use the default installation, whose configuration
-lives under `/etc/opt/deferred-sync` and is not overwritten on upgrade.
+Reinstalling to the same custom installation directory replaces its `exec`,
+`config`, and `lib` directories. Changes made under `config/` in a custom
+installation can therefore be lost. If you need persistent system configuration,
+use the default installation, whose configuration is stored under
+`/etc/opt/deferred-sync` and is not overwritten during upgrades.
 
 When run as root, the installer performs privileged operations directly and
 does not invoke `sudo`. When run as a non-root user without `nosudo`,
