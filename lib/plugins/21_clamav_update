@@ -20,7 +20,7 @@ freshclam_manually(){
     if command -v systemctl >/dev/null 2>&1; then
         systemctl stop clamav-freshclam.service
     else
-        echo "[WARN] systemctl not found skipping service stop start around freshclam" >&2
+        echo "[WARN] The systemctl command was not found. Skipping the service stop before freshclam and the service start after it." >&2
     fi
 
     printf -- "[INFO] Executing: freshclam at "
