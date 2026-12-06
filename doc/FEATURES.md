@@ -152,7 +152,7 @@ The current plugin catalog is shown below.
 
 | Plugin | Category | Main capability | Main output or side effect |
 | --- | --- | --- | --- |
-| `09_show_version` | Reporting | Retrieve software versions | Logs versions of Ruby, RubyGems, Python, pip, Java, Go, Node.js, npm, Conda, Mamba, MongoDB, Protocol Buffers, MeCab, and Aikido Safe Chain when present; Safe Chain is not executed |
+| `09_show_version` | Reporting | Retrieve software versions | Logs versions of Ruby, RubyGems, Python, pip, Java, Go, Node.js, npm, Conda, Mamba, MongoDB, Protocol Buffers, MeCab, and Aikido Safe Chain when present. Safe Chain is not executed |
 | `10_get_resources` | Reporting | Retrieve system resources | Logs kernel, distribution, uptime, memory, disk, block-device, LVM, and network information |
 | `11_server_alive_check` | Monitoring | Run an external server-alive check | Executes the configured check script and propagates its status |
 | `15_get_hardware_info` | Reporting | Retrieve hardware, DNS, and SMART information | Logs DMI, PCI, power, DNS, and disk SMART information when corresponding tools are available |
@@ -700,7 +700,7 @@ Several features intentionally modify system state or stored data.
 | Remote mirroring | `80_backup_to_remote` | Uses rsync `--delete` on the remote destination |
 | Remote retrieval | `85_get_remote_dir` | Uses rsync `--delete` on the local retrieval destination |
 | Installation | `install.sh` | Changes the installation tree, cron, configuration, logrotate, and permissions |
-| Uninstallation | `install.sh --uninstall` | Removes default program, configuration, scheduling, and integration components; preserves logs and backup data |
+| Uninstallation | `install.sh --uninstall` | Removes default program, configuration, scheduling, and integration components. It preserves logs and backup data |
 
 Configuration and target paths should therefore be reviewed before enabling
 state-changing plugins.
