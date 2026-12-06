@@ -13,7 +13,7 @@ they are used.
 - The configuration: `config/sync.conf` and `config/exclude.conf`. The copies
   in this repository are templates for a new installation. A standard system
   installation's configuration under `/etc/opt/deferred-sync` is persistent
-  host-specific runtime state; a custom installation target's `config/` is
+  host-specific runtime state. A custom installation target's `config/` is
   redeployed by the installer and its persistence is not guaranteed.
 - The installer: `install.sh`. It is an executable POSIX shell program run
   interactively to install, update, link, or uninstall deferred-sync.
@@ -238,7 +238,7 @@ written in rather than to be run.
   allowed because it does not terminate the parent job.
   The same rule applies to configured `STARTSCRIPT` and `ENDSCRIPT` hook files,
   including hooks kept outside this repository. A supported sourced hook
-  communicates failure by returning a status; it does not terminate the parent
+  communicates failure by returning a status. It does not terminate the parent
   shell with `exit`.
 - **Confine a change of the working directory to a subshell.** A bare `cd`
   leaks into every plugin sourced afterwards, which is why
@@ -276,7 +276,7 @@ the caller so that later scheduled work can still be attempted.
 
 There is no second run-level fail-fast boundary after setup. A previous failure
 is not by itself a reason to skip a later phase or plugin. Safety or a missing
-local prerequisite may stop the smallest affected logical unit; it must not be
+local prerequisite may stop the smallest affected logical unit. It must not be
 used as a generic reason to terminate the established parent run.
 
 - `exec/deferred-sync` runs `STARTSCRIPT`, then the plugin loader, then
@@ -345,7 +345,7 @@ used as a generic reason to terminate the established parent run.
 - When `LOAD_PLUGINS_ALL=true`, `lib/load` sources every plugin in filename
   order, so the numeric prefix is the order in which plugins run. When
   `LOAD_PLUGINS_ALL=false`, `lib/load` sources the plugins selected by
-  `PLUGINS` in the order they are written there; the numeric prefix is not
+  `PLUGINS` in the order they are written there. The numeric prefix is not
   used to reorder that list. A selective deployed configuration lists its
   `PLUGINS` entries in the order that preserves the operational dependency
   the numeric prefix documents.
@@ -389,7 +389,7 @@ used as a generic reason to terminate the established parent run.
   success. A backup written to a directory the plugin created itself lands on
   the root filesystem, reports `0`, and is discovered to be worthless on the
   day it is needed. The absent directory is the signal that the disk is not
-  there; erasing that signal is worse than skipping the run.
+  there. Erasing that signal is worse than skipping the run.
 - The same holds for a configuration value that is empty. `31_dump_postgresql`
   returns `3` on an empty `PGDUMP` before it touches anything.
 - A skip caused by the missing local prerequisite described in this section is
@@ -407,7 +407,7 @@ used as a generic reason to terminate the established parent run.
   glob that matched nothing, or an unset variable, reach `rm`.
 - A failure to delete an expired backup directory is not converted into
   success: it is reported and stops that plugin's run before it reaches the
-  rsync backup. `EXPIREDAYS` is a required value; an unset or empty value is
+  rsync backup. `EXPIREDAYS` is a required value. An unset or empty value is
   a local prerequisite failure (status `3`) that skips both retention
   cleanup and the rsync backup, without redefining the value's accepted
   range for a non-empty configuration.
@@ -432,7 +432,7 @@ used as a generic reason to terminate the established parent run.
   directory.
 - `install.sh --uninstall` does not delete backup data. `/var/log/deferred-sync`,
   `/home/backup`, `/home/remote`, and a custom installation target are
-  preserved; uninstall does not gain a backup-data cleanup option.
+  preserved. Uninstall does not gain a backup-data cleanup option.
 - Do not claim atomic replacement or preservation of the previous
   successful artifact unless the implementation actually provides that
   guarantee. The current dump plugins do not provide a repository-wide
@@ -469,7 +469,7 @@ The repository copies of `config/sync.conf` and `config/exclude.conf` are
 templates for a new installation. A standard system installation's deployed
 configuration under `/etc/opt/deferred-sync` is persistent host-specific
 runtime state. An explicit custom installation target is a deployable tree
-that the installer redeploys on each install; persistence of an edited
+that the installer redeploys on each install. Persistence of an edited
 `config/` under a custom target is not guaranteed.
 
 A standard system installation preserves an existing deployed
@@ -508,7 +508,7 @@ It is sourced by a root shell. Whatever it contains, runs.
   where the value genuinely has to be resolved on the host, as
   `REMOTE_DIR=/home/remote/$(hostname)` does, and it stays cheap and
   incapable of failing destructively.
-- `$HOSTNAME` is not set under POSIX `sh`; `$(hostname)` is why that line
+- `$HOSTNAME` is not set under POSIX `sh`. `$(hostname)` is why that line
   reads as it does.
 - The section layout of the file follows the plugins, each under the plugin
   number and name that reads it, so that a key can be found from a log line.
@@ -537,7 +537,7 @@ It is sourced by a root shell. Whatever it contains, runs.
   credential, and a command that would echo one is redirected or replaced.
 - Where a credential cannot be kept off the command line, the header says so
   and names the alternative, as `30_dump_mysql` does about `mysqldump` and
-  `~/.my.cnf`. A known weakness that is written down can be judged; one that
+  `~/.my.cnf`. A known weakness that is written down can be judged. One that
   is not is a surprise.
 
 ## 6. Logging
@@ -585,7 +585,7 @@ start_message() {
 - Do not store a timestamp and reuse it. Call `date` where the line is
   printed.
 - Name the plugin in its own messages, not the file's number. The number is an
-  ordering device and may change; the name is what the operator configured.
+  ordering device and may change. The name is what the operator configured.
 
 ## 7. File Headers
 
@@ -667,12 +667,12 @@ rewrite the existing entry to describe the completed state, whether or not the
 new change is related to the one already recorded. Separate commits, pull
 requests, independent features, bug fixes, security fixes, compatibility
 changes, breaking changes, or release units do not permit another version
-number on the same date; independence may decide pull request scope or bullet
+number on the same date. Independence may decide pull request scope or bullet
 grouping, but never overrides the one-version-per-calendar-day rule.
 
 On a later date, follow-up work that completes, corrects, or hardens the same
 newest release unit remains in that version even when it is made in another
-commit or pull request; update that entry's date to the date the unit reached
+commit or pull request. Update that entry's date to the date the unit reached
 its current form and summarize the completed whole. A later-date change that is
 independent of the newest entry starts a new version. If an independent
 installer version has intervened, a later fix to an older change is a new
@@ -763,7 +763,7 @@ style.
   platform-specific functionality may have a narrower supported scope.
 - The minimum operating-system versions listed in the README are
   compatibility and maintenance targets. The project is maintained for
-  later releases as they appear; the `and later` wording does not claim
+  later releases as they appear. The `and later` wording does not claim
   that an unknown future release has already been tested. Changing a
   support floor is a maintainer decision. Individual plugins may support
   a narrower set of systems when their required capability is
@@ -796,7 +796,7 @@ style.
 - The established exit-status convention uses `0` for success, `1` for a
   general failure, `126` when a required command exists but is not
   executable, and `127` when a required command is unavailable.
-- Uninstallation keeps its target fixed at `/opt/deferred-sync`; a custom
+- Uninstallation keeps its target fixed at `/opt/deferred-sync`. A custom
   installation target is not removed automatically.
 - Existing persistent configuration under `/etc/opt/deferred-sync` is not
   overwritten during installation.
@@ -810,7 +810,7 @@ style.
   increment the installer version.
 - A helper owns the external-command prerequisites it directly uses. The
   standard header-extracting `usage()` calls `check_commands awk` immediately
-  before invoking `awk`; a usage-only `awk` dependency is not carried in the
+  before invoking `awk`. A usage-only `awk` dependency is not carried in the
   install or uninstall command lists.
 - Moving a usage-only `awk` prerequisite into `usage()` is prerequisite
   ownership normalization. By maintainer decision, that normalization alone
@@ -945,7 +945,7 @@ Before it is proposed, a change answers these:
 Follow the terms defined by [LICENSE](LICENSE.md), [COPYING](COPYING), and
 [COPYING.LESSER](COPYING.LESSER).
 
-Files of the run carry no licence header; the repository-wide terms cover
+Files of the run carry no licence header. The repository-wide terms cover
 them. `install.sh` repeats the licence line in its header, so that a script
 read on its own still states its terms.
 
