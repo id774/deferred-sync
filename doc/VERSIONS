@@ -1,6 +1,11 @@
 deferred-sync Repository Version History
 ========================================
 
+v26.12 (Release Date: TBD)
+--------------------------
+- Improve English in documentation, source comments, and diagnostic messages,
+  and clarify repository maintenance policies.
+
 v26.10 (2026-10-25)
 -------------------
 - Extend resource reports with detailed lsblk output and compact scalar logs,
