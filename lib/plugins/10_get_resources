@@ -80,7 +80,7 @@ get_resources() {
     if command -v lsblk > /dev/null 2>&1; then
         echo "[INFO] Filesystems:"
         if ! lsblk -o NAME,SIZE,TYPE,MODEL,SERIAL,FSTYPE,FSVER,UUID,FSAVAIL,FSUSE%,MOUNTPOINTS; then
-            echo "[WARN] Extended lsblk output failed; falling back to lsblk -f" >&2
+            echo "[WARN] Extended lsblk output failed. The script will use lsblk -f instead." >&2
             lsblk -f
         fi
     else
