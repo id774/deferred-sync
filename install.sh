@@ -247,7 +247,7 @@ safe_symlink() {
     if [ -L "$link" ] || [ -f "$link" ]; then
         ${SUDO:-} rm -f "$link" || { echo "[ERROR] Failed to remove $link" >&2; return 1; }
     elif [ -d "$link" ]; then
-        echo "[WARN] $link is a directory; aborting to avoid destructive removal" >&2
+        echo "[WARN] $link is a directory. The installer will stop to avoid destructive removal." >&2
         return 1
     fi
 
