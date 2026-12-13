@@ -11,7 +11,7 @@ v26.10 (2026-10-25)
 - Extend resource reports with detailed lsblk output and compact scalar logs,
   preserving multi-line diagnostics and lsblk -f fallback.
 - Extend version checks to RubyGems, pip, Node.js, npm, Conda, Mamba, MeCab,
-  and Safe Chain; use compact output without executing Safe Chain.
+  and Safe Chain, using compact output without executing Safe Chain.
 - Reject a JOBLOG that cannot be opened for append before starting the job,
   returning status 1.
 
@@ -39,7 +39,7 @@ v26.09 (2026-09-23)
 - Relax overbroad policy wording and align reporting, logging, return-status,
   and custom-install documentation with the existing implementation.
 - Split ClamAV updates from 20_system_upgrade into a new 21_clamav_update
-  plugin; select both plugins to keep the previous combined behavior.
+  plugin. Select both plugins to keep the previous combined behavior.
 - Reject empty backup, dump, and remote-transfer list inputs before starting
   their operations, including before local backup retention cleanup.
 - Harden uninstall privilege and removal failure handling with portable rm
